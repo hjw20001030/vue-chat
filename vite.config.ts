@@ -98,6 +98,10 @@ export default defineConfig({
         target: `http://${ip.address()}:8999`,
         changeOrigin: true,
       },
+      "/static": {
+        target: `http://${ip.address()}:8999`,
+        changeOrigin: true,
+      },
       "/ws": {
         target: `ws://${ip.address()}:8999`,
         changeOrigin: true,

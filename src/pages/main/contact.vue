@@ -41,7 +41,7 @@ const fiendList = ref<FiendList[]>([]);
 const sendMsg = (friend_id:number) => {
   getOrCreateChat({ friend_id: friend_id }).then((res: any) => {
     if (res.code == 200) {
-      router.push({ name: '/conversations', query: { conversation_id:res.data.conversation_id,pageTitle:res.data.conversation_name } });
+      router.push({ name: '/conversations', query: { conversation_id:res.data.conversation_id,pageTitle:res.data.conversation_name,conversation_Type:1 } });
     }
   });
 };

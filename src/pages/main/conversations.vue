@@ -8,6 +8,7 @@
     <div class="conversations_info">
       <div class="list" ref="listRef">
         <div v-for="item in conversationsList" :key="item.id">
+          <div v-if="conversation_Type == '2'">{{ item.username }}</div>
           <div v-if="item.sender_id != userStore.userInfo.id" class="item">
             <div><img :src="item.avatar" class="avatar" /></div>
             <div :class="{ b_color: item.msg_type == 1 }">
@@ -93,9 +94,11 @@ watch(
 );
 const conversationsList = ref<ConversationsList[]>([]);
 const conversation_id = ref<string>('');
+const conversation_Type = ref<string>('');
 onMounted(() => {
   conversation_id.value = router.currentRoute.value.query.conversation_id as string;
   pageTitle.value = router.currentRoute.value.query.pageTitle as string;
+  conversation_Type.value = router.currentRoute.value.query.conversation_Type as string;
   retrieveChatRecordsFun();
   markConversationReadFunc();
 });

@@ -90,7 +90,11 @@ const addGroup = () => {
     if (res.code == 200) {
       router.push({
         name: '/conversations',
-        query: { conversation_id: res.data.conversation_id, pageTitle: res.data.conversation_name },
+        query: {
+          conversation_id: res.data.conversation_id,
+          pageTitle: res.data.conversation_name,
+          conversation_Type: 2,
+        },
       });
     }
   });

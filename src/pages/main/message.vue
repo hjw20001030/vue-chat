@@ -6,7 +6,7 @@
           class="item"
           v-for="item in messageList"
           :key="item.conversation_id"
-          @click="sendMsg(item.conversation_id, item.username)"
+          @click="sendMsg(item.conversation_id, item.username, item.type)"
         >
           <div :class="{ group_avatar: item.type == 2 }">
             <img v-for="(url, i) in item.avatar.slice(0, 9)" :src="url" :key="i" class="avatar" />
@@ -47,8 +47,11 @@ const messageList = ref<MessageList[]>([]);
 onMounted(() => {
   getUserConversationListExFunc();
 });
-const sendMsg = (conversation_id: number, username: string) => {
-  router.push({ name: '/conversations', query: { conversation_id: conversation_id, pageTitle: username } });
+const sendMsg = (conversation_id: number, username: string, type: number) => {
+  router.push({
+    name: '/conversations',
+    query: { conversation_id: conversation_id, pageTitle: username, conversation_Type: type },
+  });
 };
 watch(
   () => wsStore.msg,
